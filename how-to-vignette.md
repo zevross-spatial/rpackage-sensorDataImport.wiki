@@ -1,17 +1,3 @@
----
-title: "Using the `sensorDataImport` package"
-author: "Zev Ross"
-date: "2015-07-14"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{how-to}
-  %\VignetteEngine{knitr::rmarkdown}
-  \usepackage[utf8]{inputenc}
----
-
-
-
-
 
 ## Installing
 
