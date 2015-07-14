@@ -14,5 +14,8 @@ get_connection("columbiaBike","spatial",  host="localhost",
     
 I include testing code in JUNK.R
 ```
-    
+
+For creating the vignette for the wiki I use:
+
+`knitr::knit("how-to.Rmd", "Examples.md")`
     
