@@ -17,5 +17,5 @@ I include testing code in JUNK.R
 
 For creating the vignette for the wiki I use:
 
-`knitr::knit("how-to.Rmd", "Examples.md")`
+`knitr::knit("D:/work/r_packages/sensorDataImport/vignettes/how-to.Rmd", "D:/work/r_packages/sensorDataImport.wiki/Examples.md")`
     

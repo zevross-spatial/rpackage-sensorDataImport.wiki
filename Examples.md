@@ -1,3 +1,17 @@
+---
+title: "Using the `sensorDataImport` package"
+author: "Zev Ross"
+date: "2015-07-16"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{how-to}
+  %\VignetteEngine{knitr::rmarkdown}
+  \usepackage[utf8]{inputenc}
+---
+
+
+
+
 
 ## Installing
 
@@ -35,6 +49,10 @@ To launch the Shiny app for uploading data you use:
 library(sensorDataImport)
 runShiny("nyc")
 ```
+
+**You need to be connected to the DB to upload**
+
+On the "to-do" list we will grey out the upload button if you're not connected but for now you are allowed to click on upload of you're not connected but you will get errors and will need to close and restart!
 
 On the left you will need to make sure the parameters are correct. You will want to select the biking project. Your port is likely 5432. If you have the right parameters you should see "Connected to DB" in green at the bottom left.
 
@@ -100,7 +118,7 @@ get_connection("columbiaBike","spatial",  host="localhost",
 
 ```r
 list_tables()
-## [1] "gps" "abp" "mae" "mpm" "hxi" "pdr"
+## [1] "mae" "gps" "abp" "hxi" "pdr" "mpm"
 table_exists("blah")
 ## [1] FALSE
 table_exists("gps")
@@ -142,7 +160,7 @@ get_connection("columbiaBike","spatial",  host="localhost",
 gps_raw_clean <- get_sensor_data("gps")
 ## [1] "I'm cleaning GPS data"
 head(gps_raw_clean) 
-## Source: local data frame [6 x 0]
+## data frame with 0 columns and 6 rows
 ```
 
 
@@ -158,15 +176,18 @@ Note that this is NOT averaging by a time interval -- it's averaging all records
 get_sensor_data("gps", do_aggregate=TRUE, aggregation_unit="complete",
                                    xtravars=NULL, summarize_vars=c("latitude", "longitude"))
 ## [1] "I'm cleaning GPS data"
-## Source: local data frame [5 x 9]
-## 
-##   subjectid sessionid latitude_avg latitude_sd latitude_cnt longitude_avg longitude_sd
-## 1  BIKE0001        01     40.89911  0.05539662         3624     -73.93822   0.01585117
-## 2  BIKE0001        02     40.89854  0.05549700         3677     -73.93870   0.01617592
-## 3  BIKE0001        03     40.89827  0.05513719         3738     -73.93871   0.01603509
-## 4  BIKE0001        04     40.89829  0.05612170         3578     -73.93851   0.01613981
-## 5  BIKE0001        10     40.16865  0.01308769         3203     -74.02161   0.00512813
-## Variables not shown: longitude_cnt (int), tot_cnt (int)
+##   subjectid sessionid latitude_avg latitude_sd latitude_cnt longitude_avg
+## 1  BIKE0001        01     40.89911  0.05539662         3624     -73.93822
+## 2  BIKE0001        02     40.89854  0.05549700         3677     -73.93870
+## 3  BIKE0001        03     40.89827  0.05513719         3738     -73.93871
+## 4  BIKE0001        04     40.89829  0.05612170         3578     -73.93851
+## 5  BIKE0001        10     40.16865  0.01308769         3203     -74.02161
+##   longitude_sd longitude_cnt tot_cnt
+## 1   0.01585117          3624    3624
+## 2   0.01617592          3677    3677
+## 3   0.01603509          3738    3738
+## 4   0.01613981          3578    3578
+## 5   0.00512813          3203    3203
 ```
 
 
@@ -186,24 +207,159 @@ micropem <- get_sensor_data("mpm",
 ## [1] "I'm cleaning MPM data"
 
 head(micropem)
-## Source: local data frame [6 x 15]
-## Groups: interval, begin, end, subjectid
-## 
-##   interval               begin                 end subjectid sessionid temperature_avg
-## 1   13 min 2015-06-16 20:51:00 2015-06-16 21:04:00  BIKE0001         1        27.07000
-## 2   13 min 2015-06-16 21:04:00 2015-06-16 21:17:00  BIKE0001         1        27.26923
-## 3   13 min 2015-06-16 21:17:00 2015-06-16 21:30:00  BIKE0001         1        27.27692
-## 4   13 min 2015-06-16 21:30:00 2015-06-16 21:43:00  BIKE0001         1        27.23846
-## 5   13 min 2015-06-16 21:43:00 2015-06-16 21:56:00  BIKE0001         1        27.13846
-## 6   13 min 2015-06-16 21:56:00 2015-06-16 22:09:00  BIKE0001         1        27.10000
-## Variables not shown: temperature_sd (dbl), temperature_cnt (int), flow_avg (dbl), flow_sd (dbl),
-##   flow_cnt (int), neph_rhcorrect_avg (dbl), neph_rhcorrect_sd (dbl), neph_rhcorrect_cnt (int),
-##   tot_cnt (int)
+##   interval               begin                 end subjectid sessionid
+## 1   13 min 2015-06-16 20:51:00 2015-06-16 21:04:00  BIKE0001        01
+## 2   13 min 2015-06-16 21:04:00 2015-06-16 21:17:00  BIKE0001        01
+## 3   13 min 2015-06-16 21:17:00 2015-06-16 21:30:00  BIKE0001        01
+## 4   13 min 2015-06-16 21:30:00 2015-06-16 21:43:00  BIKE0001        01
+## 5   13 min 2015-06-16 21:43:00 2015-06-16 21:56:00  BIKE0001        01
+## 6   13 min 2015-06-16 21:56:00 2015-06-16 22:09:00  BIKE0001        01
+##   temperature_avg temperature_sd temperature_cnt  flow_avg     flow_sd
+## 1        27.07000     0.48773855              10 0.4040000 0.005163978
+## 2        27.26923     0.04803845              13 0.4023077 0.004385290
+## 3        27.27692     0.07250111              13 0.4030769 0.004803845
+## 4        27.23846     0.05063697              13 0.4038462 0.005063697
+## 5        27.13846     0.06504436              13 0.4046154 0.005188745
+## 6        27.10000     0.00000000              13 0.4046154 0.005188745
+##   flow_cnt neph_rhcorrect_avg neph_rhcorrect_sd neph_rhcorrect_cnt tot_cnt
+## 1       10          1.4074074         1.4212470                 27      70
+## 2       13          0.1025641         0.4469117                 39      91
+## 3       13          1.6410256         1.3857770                 39      91
+## 4       13          3.3846154         2.3909411                 39      91
+## 5       13          3.4615385         1.4840583                 39      91
+## 6       13          3.9743590         2.9690259                 39      91
 ```
 
 
 
 
+# A complete and relevant example
+
+#### Get connected
+
+
+```r
+get_connection("columbiaBike","spatial",  host="localhost",
+               port=5433, user="postgres")
+```
+
+
+
+#### Grab the data
+
+
+
+```r
+# get the hex data at one minute
+# this might take some time
+hex <- get_sensor_data("hxi",
+                            do_aggregate     = TRUE,
+                            aggregation_unit = "1 min",
+                            xtravars         = NULL,
+                            summarize_vars   = c("breathing_rate", "heart_rate", "minute_ventilation", "cadence"),
+                            grouping_vars    = c("subjectid", "sessionid"))
+## [1] "I'm cleaning HXI data"
+
+
+
+
+# careful, no compliance or HEPA correction applied
+micropem <- get_sensor_data("mpm",
+                            do_aggregate     = TRUE,
+                            aggregation_unit = "1 min",
+                            xtravars         = NULL,
+                            summarize_vars   = c("temperature", "flow", "neph_rhcorrect"),
+                            grouping_vars    = c("subjectid", "sessionid"))
+## [1] "I'm cleaning MPM data"
+
+
+
+gps<- get_sensor_data("gps",
+                      do_aggregate     = TRUE,
+                      aggregation_unit = "1 min",
+                      xtravars         = NULL,
+                      summarize_vars   = c("latitude", "longitude"),
+                      grouping_vars    = c("subjectid", "sessionid"))
+## [1] "I'm cleaning GPS data"
+```
+
+
+#### Add date and see if there's overlap
+
+For the pre-pilot data the dates/times do not seem to correspond that well so let's add date to make it easier to see where they match.
+
+
+```r
+library(dplyr)
+hex <- mutate(hex, date = format(begin, "%Y-%m-%d"))
+micropem <- mutate(micropem, date = format(begin, "%Y-%m-%d"))
+gps <- mutate(gps, date = format(begin, "%Y-%m-%d"))
+
+
+# take a look at unique combos
+
+select(hex, date, subjectid, sessionid) %>% distinct
+##         date subjectid sessionid
+## 1 2015-06-17  BIKE0001        01
+## 2 2015-06-17  BIKE0001        02
+## 3 2015-06-17  BIKE0001        03
+## 4 2015-06-18  BIKE0001        04
+## 5 2015-06-19  BIKE0001        04
+## 6 2015-06-21  BIKE0001        05
+## 7 2015-06-22  BIKE0001        05
+## 8 2015-06-24  BIKE0001        06
+select(micropem, date, subjectid, sessionid) %>% distinct
+##         date subjectid sessionid
+## 1 2015-06-16  BIKE0001        01
+## 2 2015-06-17  BIKE0001        01
+## 3 2015-06-18  BIKE0001        02
+## 4 2015-06-19  BIKE0001        02
+## 5 2015-06-21  BIKE0001        03
+## 6 2015-06-22  BIKE0001        03
+## 7 2015-06-23  BIKE0001        04
+## 8 2015-06-24  BIKE0001        04
+select(gps, date, subjectid, sessionid) %>% distinct
+##         date subjectid sessionid
+## 1 2015-05-23  BIKE0001        10
+## 2 2015-06-17  BIKE0001        01
+## 3 2015-06-19  BIKE0001        02
+## 4 2015-06-22  BIKE0001        03
+## 5 2015-06-24  BIKE0001        04
+```
+
+
+
+#### Join the data
+
+In theory this would work -- but in the pre-pilot testing data there is not a lot of matching data.
+
+
+```r
+hex_pem <- inner_join(hex, micropem, by=c("subjectid", "sessionid",  "begin", "end"))
+hex_gps <- inner_join(hex, gps, by=c("subjectid","sessionid",  "begin", "end"))
+pem_gps <- inner_join(micropem, gps, by=c("subjectid", "sessionid",  "begin", "end"))
+
+# clean up example
+pem_gps <- mutate(pem_gps, date = date.y) %>% 
+  select(-c(interval.x, interval.y, date.x))
+```
+
+
+#### A map
+
+
+```r
+library(ggplot2)
+library(ggmap)
+qmap("George Washington Bridge, NYC", zoom = 11, color = "bw", legend = "topleft")+
+  geom_point(data=pem_gps, aes(longitude_avg, latitude_avg, color=temperature_avg))+
+  scale_color_gradient(low="darkkhaki", high="darkgreen")
+```
+
+![plot of chunk unnamed-chunk-11](figure/unnamed-chunk-11-1.png) 
+
+
+  
 
 
 
