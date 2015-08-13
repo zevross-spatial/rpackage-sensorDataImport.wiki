@@ -366,7 +366,7 @@ qmap("George Washington Bridge, NYC", zoom = 11, color = "bw", legend = "topleft
   scale_color_gradient(low="darkkhaki", high="darkgreen")
 ```
 
-![plot of chunk unnamed-chunk-11](figure/unnamed-chunk-11-1.png) 
+![plot of chunk unnamed-chunk-11](unnamed-chunk-11-1.png) 
 
 
   
