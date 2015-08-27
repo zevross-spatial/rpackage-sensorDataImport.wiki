@@ -170,7 +170,27 @@ get_connection("columbiaBike","spatial",  host="localhost",
 gps_raw_clean <- get_sensor_data("gps")
 ## [1] "I'm cleaning GPS data"
 head(gps_raw_clean) 
-## data frame with 0 columns and 6 rows
+## datetime longitude latitude elevation subjectid instrumentid
+## 1 2015-06-19 08:21:30 -73.96568 40.80853      30.2  BIKE0001       GPS00 
+## 2 2015-06-19 08:22:20 -73.96576 40.80868      29.6  BIKE0001       GPS00 
+## 3 2015-06-19 08:22:22 -73.96576 40.80871      29.5  BIKE0001       GPS00 
+## 4 2015-06-19 08:22:24 -73.96577 40.80876      29.4  BIKE0001       GPS00 
+## 5 2015-06-19 08:22:25 -73.96577 40.80878      29.3  BIKE0001       GPS00 
+## 6 2015-06-19 08:22:26 -73.96577 40.80882      29.3  BIKE0001       GPS00 
+## sessionid                          filename    projectid uniquekey
+## 1        02 BIKE0001_GPS00_S02_150619.gpx.xml columbiaBike     28852
+## 2        02 BIKE0001_GPS00_S02_150619.gpx.xml columbiaBike     28853
+## 3        02 BIKE0001_GPS00_S02_150619.gpx.xml columbiaBike     28854
+## 4        02 BIKE0001_GPS00_S02_150619.gpx.xml columbiaBike     28855
+## 5        02 BIKE0001_GPS00_S02_150619.gpx.xml columbiaBike     28856
+## 6        02 BIKE0001_GPS00_S02_150619.gpx.xml columbiaBike     28857
+## dateadded
+## 1 2015-08-25 11:28:39
+## 2 2015-08-25 11:28:39
+## 3 2015-08-25 11:28:39
+## 4 2015-08-25 11:28:39
+## 5 2015-08-25 11:28:39
+## 6 2015-08-25 11:28:39
 ```
 
 
