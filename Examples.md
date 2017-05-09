@@ -113,6 +113,41 @@ summarize_vars = What are the variables you want to summarize (average, mean etc
 grouping_vars = What variables should be used to aggregate by. Defaults to c("subjectid", "sessionid")
 ```
 
+## Backup and restore
+
+There are R functions for doing back up and restore and there is a backup button on the Shiny app. The backup function is called `backup_database` and the restore function is called `restore_database`.
+
+To backup from the Shiny app just click on the backup button and a dump file will be created in the folder listed. To backup from the R package:
+
+```r
+# first argument is the full path including the file name without a suffix
+# in this example a new file will be created called d:/junk/mybackupfile.dump
+# second argument is the connection, see above for the get_connection function
+backup_database("d:/junk/mybackupfile", con = ".connection")
+```
+
+To restore you can restore as is with the same database name or you can restore to a new database. In either case you will need a connection and it's probably easiest to make the connection to the default postgres database so:
+
+```r
+get_connection(dbname = "postgres", 
+               host = "localhost", 
+               password = "postgres",
+               port = 5432,
+               user="postgres")
+```
+
+Then to restore you have two options:
+
+```r
+# here we're creating a new database called columbiaBike_backup
+restore_database("/Users/xyz/backup.dump", con=".connection", create_new = TRUE, new_db_name = "columbiaBike_backup")
+
+# here we're creating the exact same db as originally -- in this case columbiaBike
+# which was the name of the backed up DB
+restore_database("/Users/xyz/backup.dump", con=".connection", create_new = FALSE)
+```
+
+
 ### Examples
 
 
