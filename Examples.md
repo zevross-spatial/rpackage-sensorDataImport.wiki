@@ -76,7 +76,7 @@ To upload you can simply use the upload button and select as many files as you w
 
 **Please note that we now upload hexoskin files from the binary ZIP file. This converts to CSV and uploads which takes a bit of time.**
 
-**Also note that we now have plotting automatically and this also takes some time. When you click on the 
+**Also note that we now have plotting automatically and this also takes some time. When you click on the plots tab it takes a few seconds to load.**
 
 ## Extracting and aggregating data
 
