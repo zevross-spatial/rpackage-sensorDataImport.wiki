@@ -11,41 +11,43 @@ devtools::install_github("zross/sensorDataImport")
 
 ## Database and tables
 
-This vignette assumes you have already installed PostgreSQL on a Windows machine. Once PostgreSQL and the package have been installed you will need to install the database and tables. Note that if you already have a database and table installation you will need to delete the database and re-install if the table structures have changed. Keep in mind that this will delete all data and should only be done if you're sure that this is OK. 
+This vignette assumes you have already installed PostgreSQL. I have tested on both a Mac and a PC. I have also tested on PostgreSQL 9.3 and 9.6. Once PostgreSQL and the package have been installed you will need to install the database and tables. Note that if you already have a database and table installation you will need to delete the database and re-install if the table structures have changed. Keep in mind that this will delete all data and should only be done if you're sure that this is OK. 
 
-1) If you need to delete the database and reinstall open pgAdmin III, the software to administer the database. Find the database you want to delete in the "object browser" then right click and choose Delete/Drop
+1) If you need to delete the database and reinstall open pgAdmin III (9.3) or pgAdmin IV (9.6), the software to administer the database. Find the database you want to delete in the "object browser" then right click and choose Delete/Drop. On the command line you can also use:
 
-2) To reinstall the database (on WINDOWS) you nead to load the sensorDataImport package with `library(sensorDataImport)` and then type:
+```bash
+dropdb columbiaBike
+```
+
+2) To reinstall the database you need to load the `sensorDataImport` package with `library(sensorDataImport)` and then type:
 
 ```
+# Create the database
 create_database("columbiaBike")
 ```
 
 3) To reinstall the tables you then type:
 
 ```
+# Add all the tables to the database (with no data)
 add_tables_db("columbiaBike")
 ```
 
-## Notes about Macs
+Note that if you want to do this without R you can use these commands on the command line:
 
-
-
-Keep in mind that the package is in the early stages of development. The database and table creation scripts have not been adapted for Macs. But you should be able to run the code in a Mac console. For example, the code used to create the database is:
-
-```
+```bash
 createdb -h localhost -p 5432 -U postgres columbiaBike
 ```
 
-The code to load the tables is: 
-
-```
+```bash
+-- This assumes a standard setup of the PostgreSQL database
 psql -p 5432 -U postgres -d columbiaBike -a -f create_tables.sql
 ```
 
 The file `create_tables.sql` can be found in the sql folder in your package directory. Your package will be installed in one of the paths listed when you type:
 
 ```
+# In R this will tell you where to find the package folders
 .libPaths()
 ```
 
@@ -62,6 +64,8 @@ runShiny("nyc")
 
 **You need to be connected to the DB to upload**
 
+This app was made flexible enough to run multiple projects, for now once you run the Shiny app the first thing you should do is select the biking project in the pulldown on the left. This should connect and update the warning message at the bottom to `connected to db`.
+
 On the "to-do" list we will grey out the upload button if you're not connected but for now you are allowed to click on upload of you're not connected but you will get errors and will need to close and restart!
 
 On the left you will need to make sure the parameters are correct. You will want to select the biking project. Your port is likely 5432. If you have the right parameters you should see "Connected to DB" in green at the bottom left.
@@ -69,6 +73,10 @@ On the left you will need to make sure the parameters are correct. You will want
 ## Uploading
 
 To upload you can simply use the upload button and select as many files as you want (using CTRL/CMD to select multiple) and then click OK. You will see a progress indicator. Your filenames need to follow our file naming conventions exactly.
+
+**Please note that we now upload hexoskin files from the binary ZIP file. This converts to CSV and uploads which takes a bit of time.**
+
+**Also note that we now have plotting automatically and this also takes some time. When you click on the 
 
 ## Extracting and aggregating data
 
